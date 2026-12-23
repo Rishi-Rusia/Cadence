@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence Guard — Site Locked</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background-color: #1A120D;
+    }
+    body.strict-mode {
+      background-color: #190D0C;
+    }
+    .shield-shell {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.92;
+    }
+    .brand-row img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+    .brand-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      line-height: 1.12;
+    }
+    .countdown-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(255, 231, 189, 0.1);
+      border: 1px solid rgba(255, 231, 189, 0.24);
+      color: var(--cream);
+    }
+    /* Crystal-Clear WHY LOCKED Diagnostic Box */
+    .why-box {
+      width: 100%;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 231, 189, 0.22);
+      border-radius: 15px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .why-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .why-reason-item {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 231, 189, 0.06);
+      border-left: 3px solid var(--crimson);
+    }
+    .why-reason-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFF4DF;
+    }
+    .why-reason-desc {
+      font-size: 12.5px;
+      color: var(--cream-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .lp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .lp-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(224, 90, 71, 0.18);
+      border: 1px solid rgba(224, 90, 71, 0.45);
+      color: #FECACA;
+    }
+    .lp-chip.done {
+      background: rgba(151, 176, 103, 0.18);
+      border-color: rgba(151, 176, 103, 0.45);
+      color: #D2E4AE;
+      text-decoration: line-through;
+    }
+    /* Real Phrase Bank Card */
+    .quote-card {
+      width: 100%;
+      padding: 26px 24px;
+      border-radius: 18px;
+      background: rgba(255, 231, 189, 0.07);
+      border: 1px solid rgba(255, 231, 189, 0.24);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    }
+    .quote-text {
+      font-size: clamp(19px, 2.5vw, 24px);
+      font-weight: 800;
+      line-height: 1.44;
+      color: #FFF6E4;
+    }
+    .quote-incident {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--cream-muted);
+      line-height: 1.45;
+      font-style: italic;
+    }
+    .quote-meta {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--cream-muted);
+    }
+    .next-phrase-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--cream-muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .next-phrase-btn:hover {
+      color: var(--cream);
+      border-color: var(--cream);
+    }
+    /* Interactive Pending To-Dos Box */
+    .todos-box {
+      width: 100%;
+      text-align: left;
+      background: rgba(53, 64, 36, 0.28);
+      border: 1px solid rgba(136, 144, 99, 0.35);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    .todos-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--cream-soft);
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .todo-item:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+    .todo-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--sage);
+      flex-shrink: 0;
+    }
+    .auto-bar-wrap {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .auto-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .auto-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--cream);
+      transition: width 0.1s linear;
+    }
+    .auto-bar-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cream-muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+      margin-top: 2px;
+    }
+    .actions .btn {
+      min-width: 155px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+    }
+    .foot {
+      font-size: 11.5px;
+      color: var(--cream-muted);
+      max-width: 520px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="shield-shell">
+    <div class="brand-row">
+      <img src="icons/icon48.png" alt="Cadence" />
+      <span class="brand-name">CADENCE GUARD · LIVE SYNCED SHIELD</span>
+    </div>
+
+    <div id="reasonPill" class="pill pill-strict">CHECKING LIVE STATUS…</div>
+    <h1 id="headline">Site locked</h1>
+    <div id="countdownPill" class="countdown-pill tabular">Syncing with Cadence…</div>
+
+    <!-- Real Phrase Bank Card (populated live from Google Sheet Phrase Bank) -->
+    <section class="quote-card">
+      <p id="quoteText" class="quote-text">Loading your Phrase Bank…</p>
+      <p id="quoteIncident" class="quote-incident" style="display: none;"></p>
+      <div class="quote-meta">
+        <span id="quoteSource">Phrase Bank</span>
+        <button id="nextPhraseBtn" class="next-phrase-btn">Next Phrase ↻</button>
+      </div>
+    </section>
+
+    <!-- Exact WHY THIS SITE IS LOCKED breakdown -->
+    <section id="whyBox" class="why-box">
+      <div class="why-header">
+        <span class="eyebrow">WHY THIS SITE IS LOCKED</span>
+        <button id="recheckBtn" class="btn btn-secondary btn-sm">Re-Check Phone Status ↻</button>
+      </div>
+      <div id="whyReasons"></div>
+    </section>
+
+    <!-- Interactive Pending To-Dos synced from Cadence -->
+    <section id="todosBox" class="todos-box" style="display: none;">
+      <div class="eyebrow">PENDING TODAY ON CADENCE (CLICK TO CHECK OFF)</div>
+      <div id="todosList" class="todos-list"></div>
+    </section>
+
+    <div id="autoBarWrap" class="auto-bar-wrap">
+      <div class="auto-bar-track">
+        <div id="autoBarFill" class="auto-bar-fill"></div>
+      </div>
+      <div id="autoBarText" class="auto-bar-text tabular">Closing tab in 5s…</div>
+    </div>
+
+    <div class="actions">
+      <button id="workBtn" class="btn btn-primary">Back to Work →</button>
+      <button id="closeBtn" class="btn btn-secondary">Close Tab</button>
+    </div>
+
+    <p id="footnote" class="foot">
+      Live synced with your Cadence Android app &amp; Google Sheet. Complete the required step on your phone and this tab unlocks automatically.
+    </p>
+  </main>
+
+  <script src="shield.js"></script>
+</body>
+</html>

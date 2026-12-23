@@ -1,0 +1,38 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath('com.android.tools.build:gradle')
+    classpath('com.facebook.react:react-native-gradle-plugin')
+    def kotlinVersion = findProperty('android.kotlinVersion')
+    classpath(kotlinVersion ? "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion" : 'org.jetbrains.kotlin:kotlin-gradle-plugin')
+  }
+}
+
+allprojects {
+  repositories {
+    google()
+    mavenCentral()
+    maven { url 'https://www.jitpack.io' }
+  }
+}
+
+// Keep CMake/Ninja staging paths well under Windows' 260-char MAX_PATH limit
+subprojects { sub ->
+  def shortCxxDir = new File(System.getProperty("user.home"), ".cxx/${sub.name}")
+  sub.plugins.withId("com.android.library") {
+    sub.android.externalNativeBuild.cmake.buildStagingDirectory = shortCxxDir
+    sub.android.defaultConfig.externalNativeBuild.cmake.arguments "-DCMAKE_OBJECT_PATH_MAX=128"
+  }
+  sub.plugins.withId("com.android.application") {
+    sub.android.externalNativeBuild.cmake.buildStagingDirectory = shortCxxDir
+    sub.android.defaultConfig.externalNativeBuild.cmake.arguments "-DCMAKE_OBJECT_PATH_MAX=128"
+  }
+}
+
+apply plugin: "expo-root-project"
+apply plugin: "com.facebook.react.rootproject"

@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Expo & TypeScript
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Android build outputs & Gradle caches (keep native Kotlin source under app/android/)
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/app/.cxx/
+app/android/.cxx/
+app/android/local.properties
+*.apk
+*.aab
+*.hprof
+
+# Local secrets & keys
+.env
+.env.local
+.env*.local
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# Logs, caches & OS junk
+app/.agents/
+app/.claude/
+__pycache__/
+*.pyc
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.metro-health-check*
+.DS_Store
+Thumbs.db

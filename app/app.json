@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Cadence",
+    "slug": "fitness-tracker-2027",
+    "version": "2.8.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#FFE7BD"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.rishi.fitnesstracker2027",
+      "adaptiveIcon": {
+        "backgroundColor": "#354024",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.health.READ_STEPS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#2F4A63"
+        }
+      ],
+      "react-native-health-connect",
+      "expo-speech-recognition"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

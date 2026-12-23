@@ -1,0 +1,4 @@
+<resources>
+  <string name="app_name">Cadence</string>
+  <string name="blocker_accessibility_desc">Instant 0ms app detection for Cadence Hard Lock and floating Ghost Orb timer. Screen content reading and gesture control are disabled.</string>
+</resources>

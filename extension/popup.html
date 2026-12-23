@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cadence Guard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      width: 392px;
+      min-height: 540px;
+      padding: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .header-left img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--cream-muted);
+    }
+    .incog-warn {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(224, 90, 71, 0.16);
+      border: 1px solid rgba(224, 90, 71, 0.45);
+      font-size: 11px;
+      color: #FECACA;
+      margin-bottom: 10px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--cream-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--cream);
+      color: var(--espresso-black);
+      font-weight: 800;
+    }
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel.active {
+      display: flex;
+    }
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .stat-tile {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--cream);
+    }
+    .stat-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--cream-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .lp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .lp-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(224, 90, 71, 0.16);
+      border: 1px solid rgba(224, 90, 71, 0.4);
+      color: #FECACA;
+    }
+    .lp-badge.done {
+      background: rgba(151, 176, 103, 0.16);
+      border-color: rgba(151, 176, 103, 0.4);
+      color: #D2E4AE;
+    }
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .hold-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      border-radius: 8px;
+    }
+    .hold-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(224, 90, 71, 0.48);
+      pointer-events: none;
+    }
+    .site-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+    }
+    .site-row:first-child {
+      border-top: none;
+      padding-top: 2px;
+    }
+    .site-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .site-meta {
+      font-size: 11px;
+      color: var(--cream-muted);
+    }
+    .site-why {
+      font-size: 10.5px;
+      color: #FCA5A5;
+      margin-top: 2px;
+    }
+    .todo-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .todo-mini:hover {
+      background: rgba(0, 0, 0, 0.36);
+    }
+    .todo-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--sage);
+      flex-shrink: 0;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .phrase-item {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .phrase-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+    .field-lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 5px;
+      margin-top: 8px;
+    }
+    .field-lbl:first-child {
+      margin-top: 0;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5.5px 0;
+      font-size: 12px;
+      font-weight: 600;
+      gap: 8px;
+    }
+    .sync-msg {
+      font-size: 11px;
+      color: var(--cream-muted);
+      text-align: center;
+    }
+    .scroll-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <img src="icons/icon48.png" alt="Cadence" />
+      <div>
+        <div class="brand-title">Cadence Guard <span style="font-size:10px;color:var(--sage);font-weight:800;">v1.2</span></div>
+        <div id="syncSubtitle" class="brand-sub">Syncing with Google Sheets…</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:5px;">
+      <button id="openCmdBtn" class="btn btn-secondary btn-sm" title="Open Command Center">Home</button>
+      <button id="syncBtn" class="btn btn-secondary btn-sm">Sync ↻</button>
+    </div>
+  </header>
+
+  <div id="incogWarn" class="incog-warn">
+    <span><strong>Incognito Guard Off:</strong> Enable “Allow in Incognito” to close private-tab bypasses.</span>
+    <button id="fixIncogBtn" class="btn btn-danger btn-sm">Fix</button>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="status">Status</button>
+    <button class="tab-btn" data-tab="sites">Sites</button>
+    <button class="tab-btn" data-tab="phrases">Phrases</button>
+    <button class="tab-btn" data-tab="config">Config</button>
+  </nav>
+
+  <!-- TAB 1: LIVE PHONE+LAPTOP STATUS, STUDY LOCK & TODOS -->
+  <section id="panel-status" class="panel active">
+    <div class="card">
+      <div class="row">
+        <span class="eyebrow">PHONE + LAPTOP SYNC</span>
+        <span id="guardBadge" class="pill pill-ok">Active</span>
+      </div>
+      <div class="status-grid">
+        <div class="stat-tile">
+          <div id="stMorning" class="stat-val">—</div>
+          <div class="stat-lbl">Morning</div>
+        </div>
+        <div class="stat-tile">
+          <div id="stLaunchpad" class="stat-val">—</div>
+          <div class="stat-lbl">Launchpad</div>
+        </div>
+        <div class="stat-tile">
+          <div id="stStudy" class="stat-val tabular">0m</div>
+          <div class="stat-lbl">Study</div>
+        </div>
+        <div class="stat-tile">
+          <div id="stStrikes" class="stat-val tabular">0</div>
+          <div class="stat-lbl">Strikes</div>
+        </div>
+      </div>
+      <div id="launchpadStepsRow" class="lp-row"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="eyebrow">2-WAY STUDY LOCK (LOGS TO SHEET)</span>
+        <span id="studyCountdown" class="site-meta tabular">Off</span>
+      </div>
+      <div id="studyStartControls">
+        <input id="studyTopicInput" class="input" placeholder="Topic (e.g. System Design, Coding…)" style="margin-top: 8px;" />
+        <div class="preset-row">
+          <button class="btn btn-secondary btn-sm study-preset" data-mins="25">25m</button>
+          <button class="btn btn-secondary btn-sm study-preset" data-mins="45">45m</button>
+          <button class="btn btn-primary btn-sm study-preset" data-mins="60">60m</button>
+          <button class="btn btn-secondary btn-sm study-preset" data-mins="90">90m</button>
+        </div>
+      </div>
+      <div id="studyActiveControls" style="display: none; margin-top: 10px;">
+        <div class="hold-wrap">
+          <div id="studyHoldFill" class="hold-fill"></div>
+          <button id="stopStudyBtn" class="btn btn-danger btn-sm" style="width: 100%; position: relative; z-index: 1;">
+            Hold 15s for Emergency Exit (+1 Strike)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="popupTodosCard" class="card" style="display: none;">
+      <div class="eyebrow" style="margin-bottom: 7px;">PENDING TO-DOS TODAY (CLICK TO CHECK OFF)</div>
+      <div id="popupTodosList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom: 6px;">COMBINED PHONE + LAPTOP CAPS</div>
+      <div id="statusSitesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BLOCKED SITES -->
+  <section id="panel-sites" class="panel">
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom: 8px;">ADD BLOCKED SITE</div>
+      <div style="display: flex; gap: 6px;">
+        <input id="newDomainInput" class="input" placeholder="e.g. twitch.tv" style="flex: 1;" />
+        <input id="newLimitInput" class="input tabular" type="number" value="30" style="width: 68px;" title="Daily limit (minutes)" />
+      </div>
+      <div class="row" style="margin-top: 8px;">
+        <label style="font-size: 11.5px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input id="newStrictInput" type="checkbox" checked /> Hard Lock until 12 AM
+        </label>
+        <button id="addSiteBtn" class="btn btn-primary btn-sm">+ Add Site</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom: 6px;">MANAGED SITES</div>
+      <div id="manageSitesList" class="scroll-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PHRASE BANK -->
+  <section id="panel-phrases" class="panel">
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom: 6px;">ADD TRIGGER PHRASE TO SHEET</div>
+      <textarea id="newPhraseInput" class="input" rows="2" placeholder="Write a sharp reminder that wakes you up…"></textarea>
+      <div class="row" style="margin-top: 7px;">
+        <select id="newPhraseTag" class="input" style="width: 170px;">
+          <option value="Phone / Scrolling">Phone / Scrolling</option>
+          <option value="Lazy / Excuses">Lazy / Excuses</option>
+          <option value="Late Wake-Up">Late Wake-Up</option>
+          <option value="Cravings / Food">Cravings / Food</option>
+          <option value="Anytime">Anytime</option>
+        </select>
+        <button id="addPhraseBtn" class="btn btn-primary btn-sm">Save to Sheet</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom: 7px;">
+        <span class="eyebrow">YOUR PHRASE BANK (GOOGLE SHEET)</span>
+        <span id="phraseCountLbl" class="site-meta">0 loaded</span>
+      </div>
+      <div id="phrasesList" class="scroll-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CONFIG, SURGICAL MODE & DESKTOP REMINDERS -->
+  <section id="panel-config" class="panel">
+    <div class="card">
+      <label class="field-lbl">WHEN A SITE IS BLOCKED</label>
+      <select id="blockModeSelect" class="input">
+        <option value="shield">Espresso Shield Page (Show Why + Phrase Bank)</option>
+        <option value="auto_close_5s">5s Phrase Bank Flash → Auto-Close Tab</option>
+        <option value="redirect_work_5s">5s Phrase Bank Flash → Redirect to Work URL</option>
+        <option value="instant_close">Instant Kill (0ms Close Tab)</option>
+      </select>
+
+      <label class="field-lbl">PRODUCTIVE WORK REDIRECT URL</label>
+      <input id="workUrlInput" class="input" placeholder="https://github.com" />
+
+      <div style="margin-top: 8px;">
+        <label class="toggle-row">
+          <span>Master Site Blocker Enabled</span>
+          <input id="cfgEnabled" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Morning Gate (Until Launchpad Done)</span>
+          <input id="cfgMorningGate" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Night Lockdown (12 AM – 9 AM)</span>
+          <input id="cfgNightLock" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>2-Way Combined Phone + Laptop Usage</span>
+          <input id="cfgCombineUsage" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Floating Circular Timer Bubble</span>
+          <input id="cfgFloatingTimer" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Surgical YouTube (Kill Shorts/Home/Sidebar)</span>
+          <input id="cfgSurgicalYt" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Allow Direct YouTube /watch in Study Lock</span>
+          <input id="cfgAllowStudyYt" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Surgical Reddit (Hide Feeds, Allow Threads)</span>
+          <input id="cfgSurgicalReddit" type="checkbox" />
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="eyebrow">DESKTOP REALITY CHECKS &amp; REMINDERS</span>
+        <button id="testRcBtn" class="btn btn-secondary btn-sm">Test Ping</button>
+      </div>
+      <label class="toggle-row" style="margin-top: 4px;">
+        <span>Waking Desktop Reality Checks (8 AM–12 AM)</span>
+        <input id="cfgDesktopRc" type="checkbox" />
+      </label>
+      <label class="field-lbl">REALITY CHECK INTERVAL</label>
+      <select id="cfgRcInterval" class="input">
+        <option value="15">Every 15 minutes</option>
+        <option value="30">Every 30 minutes</option>
+        <option value="45">Every 45 minutes</option>
+        <option value="60">Every 60 minutes</option>
+      </select>
+
+      <label class="field-lbl">CUSTOM DESKTOP REMINDERS</label>
+      <div id="customRemindersList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:7px;"></div>
+      <div style="display:flex;gap:5px;">
+        <input id="newRemLabel" class="input" placeholder="e.g. Drink Water" style="flex:1;" />
+        <input id="newRemTime" class="input tabular" type="time" value="21:00" style="width:94px;" />
+        <button id="addRemBtn" class="btn btn-secondary btn-sm">+</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="field-lbl">GOOGLE SHEETS WEB APP URL</label>
+      <input id="cfgWebhookUrl" class="input" placeholder="https://script.google.com/macros/s/…/exec" />
+      <label class="field-lbl">SECRET TOKEN</label>
+      <input id="cfgSecret" class="input" type="password" />
+      <button id="saveCfgBtn" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 10px;">
+        Save &amp; Sync Settings
+      </button>
+    </div>
+
+    <div id="configMsg" class="sync-msg"></div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
